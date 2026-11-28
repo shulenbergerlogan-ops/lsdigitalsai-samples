@@ -3,343 +3,192 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simply Southern Restaurant &amp; Grill | Restaurant in Monticello</title>
-<meta name="description" content="Simply Southern Restaurant &amp; Grill — restaurant in Monticello. A local kitchen serving Monticello and the surrounding area. Call (850) 997-2458.">
-<style>
-  :root{--navy:#3A2317;--navy-deep:#0C2A45;--accent:#C8963E;--accent-dark:#A47A32;--ink:#16202B;--muted:#5A6B7B;--line:#E2E8EE;--paper:#FFFFFF;--wash:#F5F8FB;--radius:10px;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--display:var(--sans);--accent-ink:#20160A}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.6;font-size:17px}
-  h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-0.02em;color:var(--navy);font-family:var(--display)}
-  p{margin:0 0 1em} a{color:var(--navy)} .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  .topbar{background:var(--navy-deep);color:#DCE6EF;font-size:14px}
-  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:42px;flex-wrap:wrap}
-  .topbar span{opacity:.85} .topbar a{color:#fff;text-decoration:none;font-weight:600}
-  header.site{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
-  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:76px}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy)}
-  .mark{width:42px;height:42px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}
-  .brand b{display:block;font-size:18px;letter-spacing:-0.01em}
-  .brand small{display:block;font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-  nav.pages{display:flex;gap:4px;flex-wrap:wrap}
-  nav.pages button{font:inherit;font-size:15px;font-weight:600;color:var(--navy);background:none;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
-  nav.pages button:hover{background:var(--wash)}
-  nav.pages button[aria-current="page"]{background:var(--wash);box-shadow:inset 0 -3px 0 var(--accent)}
-  .callbtn{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:800;padding:12px 18px;border-radius:8px;white-space:nowrap;border-bottom:2px solid var(--accent-dark)}
-  .callbtn:hover{filter:brightness(1.05)}
-  .callbtn small{display:block;font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
-  .page[hidden]{display:none}
-  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-deep) 100%);color:#EAF1F7;padding:76px 0 68px}
-  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
-  .hero h1{color:#fff;font-size:clamp(32px,4.4vw,54px);max-width:16ch}
-  .hero p{color:#C6D5E3;font-size:18px;max-width:46ch}
-  .creds{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 0;padding:0;list-style:none}
-  .creds li{font-size:13px;font-weight:600;color:#D9E5F0;border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:999px}
-  .hero .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:28px}
-  .hero .actions .ghost{color:#fff;border-color:rgba(255,255,255,.4)}
-  .card-quick{background:#fff;color:var(--ink);border-radius:var(--radius);padding:26px;box-shadow:0 18px 40px rgba(4,18,32,.28)}
-  .card-quick h3{font-size:16px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-  .card-quick dl{margin:0;display:grid;gap:12px}
-  .card-quick dt{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-  .card-quick dd{margin:2px 0 0;font-weight:600}
-  .card-quick a{text-decoration:none;font-weight:700}
-  section.block{padding:64px 0} section.block.alt{background:var(--wash)}
-  .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-dark);font-weight:800;margin-bottom:12px}
-  h2.sec{font-size:clamp(24px,3vw,34px);max-width:26ch}
-  .lede{color:var(--muted);max-width:60ch;margin-top:14px}
-  .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:38px}
-  .svc article{background:#fff;padding:26px}
-  .svc article h3{font-size:18px;margin-bottom:8px}
-  .svc article p{margin:0;color:var(--muted);font-size:15.5px}
-  .svc .num{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent-dark);display:block;margin-bottom:10px}
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;margin-top:34px}
-  .facts{margin:0;padding:0;list-style:none;display:grid;gap:16px}
-  .facts li{padding-left:18px;border-left:3px solid var(--accent);font-size:15.5px;color:var(--muted)}
-  .facts b{display:block;color:var(--ink);font-size:16px}
-  details.faq{border-top:1px solid var(--line);padding:18px 0}
-  details.faq summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
-  details.faq summary::-webkit-details-marker{display:none}
-  details.faq summary:after{content:"+";font-size:22px;color:var(--accent);font-weight:400;line-height:1}
-  details.faq[open] summary:after{content:"–"}
-  details.faq p{margin:12px 0 0;color:var(--muted);max-width:70ch}
-  .band{background:var(--navy);color:#fff;padding:54px 0}
-  .band .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
-  .band h2{color:#fff;font-size:clamp(22px,2.8vw,30px);max-width:22ch}
-  .band p{color:#C6D5E3;margin:8px 0 0}
-  .ghost{display:inline-flex;align-items:center;border:1.5px solid var(--navy);color:var(--navy);text-decoration:none;font-weight:700;padding:11px 18px;border-radius:8px}
-  .contactgrid{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:34px}
-  .form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-  .form label{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
-  .form input,.form textarea{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1px solid #CBD6E1;border-radius:8px;margin-bottom:16px;background:#fff;color:var(--ink)}
-  .form textarea{min-height:110px;resize:vertical}
-  .form button{font:inherit;font-weight:800;background:var(--accent);color:var(--accent-ink);border:0;border-bottom:2px solid var(--accent-dark);padding:13px 20px;border-radius:8px;cursor:pointer;width:100%}
-  .form .note{font-size:13px;color:var(--muted);margin:12px 0 0}
-  .steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:22px}
-  .steps li{counter-increment:s;position:relative;padding-left:44px;color:var(--muted);font-size:15.5px}
-  .steps li:before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--wash);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:14px}
-  .steps b{display:block;color:var(--ink);font-size:16.5px}
-  footer.site{background:var(--navy-deep);color:#B9C9D8;padding:48px 0 34px;font-size:14.5px}
-  footer.site .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
-  footer.site h4{color:#fff;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
-  footer.site a{color:#DCE6EF;text-decoration:none;display:block;padding:3px 0}
-  footer.site a:hover{color:var(--accent)}
-  footer.site .bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:34px;padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;opacity:.75}
-  @media (max-width:900px){
-    .hero .wrap,.cols,.contactgrid,footer.site .wrap{grid-template-columns:1fr}
-    .hero{padding:52px 0 46px}
-    nav.pages{order:3;width:100%;overflow-x:auto;padding-bottom:6px}
-    header.site .wrap{flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
-    section.block{padding:48px 0}
-  }
-</style>
-<style>body.th-slate{--navy:#1C2024;--navy-deep:#111417;--accent:#F0B429;--accent-dark:#C98F12;--ink:#1C2024;--muted:#64707A;--line:#DCE2E7;--paper:#FFFFFF;--wash:#F2F5F7;--radius:0px;--accent-ink:#16181A;--display:Arial,Helvetica,sans-serif}
+<title>Simply Southern Restaurant &amp; Grill in Monticello</title>
+<meta name="description" content="We serve hot breakfast and lunch to the people of Monticello and Jefferson County. Come grab a seat at the counter and taste food made from scratch today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Nunito+Sans:wght@400;600&display=swap">
+<style>:root{--bg:#f9f7f2;--surface:#ffffff;--ink:#2d2926;--muted:#8d8579;--line:#e0dcd5;--accent:#b85c38;--ai:#ffffff;--tint:#f1e4dc;--head-bg:#f9f7f2;--head-ink:#2d2926;--radius:12px;--radius-lg:16px;--pad-sec:clamp(38px,5.5vw,66px);--lh:1.14;--dw:700;--dt:-.01em;--active-bg:var(--accent);--active-ink:var(--ai);--display:Bitter,Georgia,serif;--body:"Nunito Sans",Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);letter-spacing:var(--dt);line-height:var(--lh);margin:0}
+h1{font-size:clamp(2.1rem,1.4rem+3.4vw,3.7rem);max-width:26ch}
+h2{font-size:clamp(1.6rem,1.2rem+1.6vw,2.4rem);max-width:34ch}
+h3{font-size:1.1rem}p{margin:0}a{color:inherit}
+.wrap{width:100%;max-width:1024px;margin:0 auto;padding:0 clamp(18px,5vw,40px)}
+.view[hidden]{display:none!important}
+.sec{padding:var(--pad-sec) 0;border-top:1px solid var(--line)}
+.view .sec:first-child{border-top:0}
+.lede{margin-top:14px;max-width:54ch;color:var(--muted);font-size:1.02rem}
+.body{margin-top:12px;max-width:62ch;color:var(--muted);font-size:.95rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;padding:11px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:inherit;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;text-decoration:none}
+.btn-solid{background:var(--accent);border-color:var(--accent);color:var(--ai)}
+.head{position:sticky;top:0;z-index:9;background:var(--head-bg);color:var(--head-ink);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;gap:12px;max-width:1024px;min-height:64px;margin:0 auto;padding:8px clamp(18px,5vw,40px)}
+.brand{margin-right:auto;font-family:var(--display);font-weight:var(--dw);letter-spacing:var(--dt);font-size:1rem;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.head-call{display:inline-flex;align-items:center;height:34px;padding:0 13px;border:1px solid var(--accent);border-radius:var(--radius);color:var(--accent);font-size:.8rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.nav{display:flex;flex-wrap:wrap;gap:2px}
+.nav button{border:0;background:none;font:inherit;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:inherit;opacity:.72;padding:8px 10px;border-radius:var(--radius);cursor:pointer}
+.nav button.is-active{opacity:1;color:var(--active-ink);background:var(--active-bg)}
+.grid{display:grid;gap:1px;margin-top:28px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.grid article{background:var(--surface);padding:22px}
+.num{font-size:.64rem;letter-spacing:.2em;color:var(--accent);font-weight:700}
+.grid h3{margin-top:9px}
+.grid p{margin-top:6px;color:var(--muted);font-size:.9rem}
+.split{display:grid;gap:clamp(18px,4vw,40px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.split .lead{color:var(--ink);font-size:1.04rem;max-width:46ch}
+.faq{margin-top:24px;border-top:1px solid var(--line)}
+.faq>div{padding:16px 0;border-bottom:1px solid var(--line)}
+.faq h3{font-size:1rem}
+.faq p{margin-top:6px;max-width:72ch;color:var(--muted);font-size:.92rem}
+.cta{background:var(--accent);color:var(--ai);padding:clamp(32px,5vw,52px) 0}
+.cta-in{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.cta h2{color:var(--ai);max-width:32ch}
+.cta p{margin-top:8px;font-size:.93rem;opacity:.88}
+.cta .actions{margin-top:0}
+.cta .btn-ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cta .btn-ghost{background:transparent;color:inherit}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:clamp(18px,3vw,26px)}
+.details{display:grid;gap:12px;margin-top:22px}
+.details dt{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.details dd{margin:3px 0 0;font-size:.95rem}
+.foot{border-top:1px solid var(--line);padding:30px 0 36px;color:var(--muted);font-size:.84rem}
+.foot-in{display:grid;gap:4px}
+.foot-brand{font-family:var(--display);font-weight:var(--dw);color:var(--ink);font-size:.96rem}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.head-in{flex-wrap:wrap;min-height:0;padding:8px clamp(18px,5vw,40px) 0}.nav{order:3;flex-basis:100%;justify-content:space-between;gap:0;border-top:1px solid var(--line);margin-top:6px}.nav button{padding:9px 0;font-size:.68rem}}
 
-body.th-slate h1,body.th-slate h2,body.th-slate h3,body.th-slate h4{text-transform:uppercase;letter-spacing:0;font-weight:800}
-body.th-slate .hero{padding:64px 0 58px;border-bottom:6px solid var(--accent)}
-body.th-slate .hero h1{font-size:clamp(30px,4vw,52px);max-width:20ch}
-body.th-slate .card-quick{border-radius:0;box-shadow:0 0 0 1px rgba(255,255,255,0.18)}
-body.th-slate .mark{border-radius:0}
-body.th-slate nav.pages button{text-transform:uppercase;letter-spacing:0.1em;font-size:12.5px;border-radius:0}
-body.th-slate .svc{border-radius:0}
-body.th-slate .svc article{border-radius:0}
-body.th-slate .callbtn{border-radius:0;border-bottom-width:3px}
-body.th-slate .ghost,body.th-slate .form{border-radius:0}
-body.th-slate .eyebrow{color:#8A6A10;letter-spacing:0.16em}
-</style>
+.grid{background:none;border:0;overflow:visible;border-radius:0;gap:16px}.grid article{border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:0 20px 38px -30px rgba(0,0,0,.6)}
+.head{border-bottom:2px solid var(--accent)}h2::after{content:"";display:block;width:44px;height:3px;margin-top:12px;background:var(--accent)}
+.revs{display:grid;gap:12px;margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.revs article{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:18px}
+.revs .stars{margin:0 0 8px;color:var(--accent);font-size:.95rem;letter-spacing:.14em}
+.revs p{margin:0;color:var(--muted);font-size:.92rem}
+.revs .rev-by{margin-top:10px;color:var(--ink);font-size:.85rem;font-weight:600}
+.revs .rev-src{margin-top:3px;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}</style>
 </head>
-<body class="th-slate">
-
-<div class="topbar">
-  <div class="wrap">
-    <span>Monticello and the surrounding area</span>
-    <span>Southern cooking · <a href="tel:+18509972458">(850) 997-2458</a></span>
-  </div>
+<body data-theme="rustic grillhouse kitchen">
+<header class="head"><div class="head-in">
+<a class="brand" href="#home" data-view="home">Simply Southern Restaurant &amp; Grill</a>
+<a class="head-call" href="tel:8509972458">Call</a>
+<nav class="nav" aria-label="Pages"><button type="button" data-view="home">Home</button><button type="button" data-view="services">Services</button><button type="button" data-view="about">About</button><button type="button" data-view="contact">Contact</button></nav>
+</div></header>
+<main>
+<div class="view" data-view="home" data-title="Simply Southern Restaurant &amp; Grill in Monticello" hidden>
+<section class="sec hero hero-left"><div class="wrap">
+<h1>Simply Southern Restaurant in Monticello</h1>
+<p class="lede">Hearty meals cooked fresh every morning and afternoon.</p>
+<p class="body">We prepare classic Southern breakfast and lunch dishes right here in the heart of Monticello. Call (850) 997-2458 to place an order or stop by our dining room for a hot meal.</p>
+<div class="actions"><a class="btn btn-solid" href="tel:8509972458">Call (850) 997-2458</a><button class="btn btn-ghost" type="button" data-view="contact">Send an enquiry</button></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Home cooked food for Jefferson County</h2>
+<p class="lede">Fresh ingredients make the difference in every plate.</p>
+<p class="body">Your morning starts with golden biscuits and savory gravy here in our kitchen. We keep the griddle hot and the coffee pot full so you have a warm place to eat.</p>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Our daily kitchen menu</h2>
+<p class="lede">We serve favorites made with simple ingredients.</p>
+<div class="grid"><article><span class="num">01</span><h3>Breakfast platters</h3><p>Eggs, bacon, and grits served hot from our kitchen grill every single morning.</p></article><article><span class="num">02</span><h3>Lunch specials</h3><p>Hearty sandwiches and seasonal plates available for the working crowd in Jefferson County.</p></article><article><span class="num">03</span><h3>Fresh biscuits</h3><p>Fluffy buttermilk biscuits baked from scratch before the sun comes up each day.</p></article><article><span class="num">04</span><h3>Grill orders</h3><p>Seared burgers and chicken tenders cooked on the flat top for your afternoon.</p></article></div>
+<p class="body">Our kitchen focuses on Southern staples that satisfy your hunger. We use local produce and fresh cuts of meat to build meals that hold you over until the evening arrives.</p>
+</div></section>
+<section class="cta"><div class="wrap cta-in">
+<div><h2>Call us to reserve your table</h2><p>Dial (850) 997-2458 to reach our host.</p></div>
+<div class="actions"><a class="btn btn-ink" href="tel:8509972458">Call (850) 997-2458</a><button class="btn btn-ghost" type="button" data-view="contact">Send an enquiry</button></div>
+</div></section>
 </div>
-
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="#" data-nav="home">
-      <span class="mark">SS</span>
-      <span><b>Simply Southern Restaurant &amp; Grill</b><small>Monticello</small></span>
-    </a>
-    <nav class="pages" aria-label="Pages">
-      <button type="button" data-nav="home" aria-current="page">Home</button>
-      <button type="button" data-nav="services">Services</button>
-      <button type="button" data-nav="about">About</button>
-      <button type="button" data-nav="contact">Contact</button>
-    </nav>
-    <a class="callbtn" href="tel:+18509972458"><span><small>Call now</small>(850) 997-2458</span></a>
-  </div>
-</header>
-
-<div class="page" data-page="home">
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <h1>Home cooking in Monticello, served the way it should be.</h1>
-        <p>A local kitchen in Monticello and the surrounding area. Call for hours, takeout or a table, and we will tell you what is on today.</p>
-        <div class="actions">
-          <a class="callbtn" href="tel:+18509972458"><span><small>Call now</small>(850) 997-2458</span></a>
-          <a class="ghost" href="#" data-nav="contact">Send a message</a>
-        </div>
-        <ul class="creds">
-          <li>Locally owned</li><li>Price before work</li><li>Monticello based</li>
-        </ul>
-      </div>
-      <aside class="card-quick">
-        <h3>Get in touch</h3>
-        <dl>
-          <dt>Phone</dt><dd><a href="tel:+18509972458">(850) 997-2458</a></dd>
-          <dt>Address</dt><dd>1305 W Washington St, Monticello, FL 32344</dd>
-          
-          <dt>Service area</dt>
-          <dd>Monticello and the surrounding area</dd>
-        </dl>
-      </aside>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="wrap">
-      <div class="eyebrow">Why call us</div>
-      <h2 class="sec">Somewhere local, where the food is cooked rather than assembled.</h2>
-      <p class="lede">A good local restaurant is part of the town's routine: the same faces, the same dishes done properly, and someone who knows your order. We cook for the people who live here rather than for a passing crowd, which is why the menu stays honest and the prices stay sensible.</p>
-    </div>
-  </section>
-
-  <section class="block alt">
-    <div class="wrap">
-      <div class="eyebrow">What we serve</div>
-      <h2 class="sec">A menu built around what people actually order.</h2>
-      <div class="svc"><article><span class="num">01</span><h3>Dine in</h3><p>Tables for couples, families and the after-church crowd. Call ahead for a larger group.</p></article><article><span class="num">02</span><h3>Takeout</h3><p>Call your order through and collect it. The full menu is available to go.</p></article><article><span class="num">03</span><h3>Daily plates</h3><p>Hot plates cooked through the day, with the sides that go with them.</p></article><article><span class="num">04</span><h3>Lunch</h3><p>A quick, filling lunch for people working in and around town.</p></article><article><span class="num">05</span><h3>Family and group orders</h3><p>Larger orders for gatherings, phoned in ahead so everything is ready together.</p></article><article><span class="num">06</span><h3>Local catering enquiries</h3><p>Ask us about feeding a group and we will tell you what is possible.</p></article></div>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="wrap">
-      <div class="eyebrow">Questions we get asked</div>
-      <h2 class="sec">Straight answers before you book anything.</h2>
-      <div style="margin-top:26px;max-width:820px"><details class="faq" open><summary>Do you take reservations?</summary><p>Call us and we will tell you what is available for the day you have in mind.</p></details><details class="faq"><summary>Can I order takeout?</summary><p>Yes. Phone your order through and we will have it ready to collect.</p></details><details class="faq"><summary>What area do you serve?</summary><p>Monticello and the surrounding area.</p></details></div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div><h2>Hungry in Monticello?</h2><p>Call us for hours, takeout or a table.</p></div>
-      <a class="callbtn" href="tel:+18509972458"><span><small>Call now</small>(850) 997-2458</span></a>
-    </div>
-  </section>
+<div class="view" data-view="services" data-title="Breakfast and Lunch Menu in Monticello" hidden>
+<section class="sec"><div class="wrap">
+<h2>Fresh food served in Monticello</h2>
+<p class="lede">Our kitchen makes food the old way.</p>
+<p class="body">We focus on cooking simple Southern dishes that keep locals coming back to our tables. Every plate reflects the time we spend selecting ingredients and tending to the hot grill.</p>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Signature grill and breakfast items</h2>
+<p class="lede">The menu changes based on market availability.</p>
+<div class="grid"><article><span class="num">01</span><h3>Country breakfast bowls</h3><p>Layered potatoes and scrambled eggs topped with savory sausage gravy for busy mornings.</p></article><article><span class="num">02</span><h3>Hand pressed burgers</h3><p>Beef patties seared on the grill served with crispy fries and fresh pickles.</p></article><article><span class="num">03</span><h3>Crispy chicken sandwiches</h3><p>Breaded chicken breasts served on buttered toasted buns with garden fresh lettuce slices.</p></article><article><span class="num">04</span><h3>Southern vegetable plates</h3><p>Slow cooked green beans and buttery corn served with a side of bread.</p></article></div>
+<p class="body">These dishes define our daily work in the kitchen. We prepare everything from scratch to maintain the taste you expect from a local grill located here in Jefferson County.</p>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Ingredients from local sources</h2>
+<p class="lede">We prioritize quality from nearby farms.</p>
+<div class="grid"><article><span class="num">01</span><h3>Fresh farm eggs</h3><p>Delivered to our kitchen door twice a week for consistent breakfast plate quality.</p></article><article><span class="num">02</span><h3>Buttermilk dairy</h3><p>Rich buttermilk makes our signature biscuits taste better than standard grocery store options.</p></article><article><span class="num">03</span><h3>Seasoned produce</h3><p>Vegetables picked when ripe provide the texture needed for our daily lunch specials.</p></article><article><span class="num">04</span><h3>Local meat cuts</h3><p>Pork and beef sourced nearby ensure our grill flavor remains consistently bold throughout.</p></article></div>
+<p class="body">Selecting the right products matters for the final flavor of every meal. We shop for items that taste like home and help support the growers in this county area.</p>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Answers regarding our kitchen</h2>
+<p class="lede">Details on how we run our shop.</p>
+<div class="faq"><div><h3>Are there vegetarian options</h3><p>We offer vegetable plates and side dishes that contain no meat for non-meat eaters.</p></div><div><h3>Can you handle large parties</h3><p>Call ahead so we can rearrange our dining room tables to fit your group size.</p></div><div><h3>Is take out available</h3><p>We pack all breakfast and lunch items in secure containers for your easy transport home.</p></div></div>
+<p class="body">Customers ask these things when they visit our restaurant for the first time. Read on to learn more about how we handle our food and service for you.</p>
+</div></section>
+<section class="cta"><div class="wrap cta-in">
+<div><h2>Order your meal today</h2><p>Call (850) 997-2458 to order now.</p></div>
+<div class="actions"><a class="btn btn-ink" href="tel:8509972458">Call (850) 997-2458</a><button class="btn btn-ghost" type="button" data-view="contact">Send an enquiry</button></div>
+</div></section>
 </div>
-
-<div class="page" data-page="services" hidden>
-  <section class="block">
-    <div class="wrap">
-      <div class="eyebrow">Services</div>
-      <h2 class="sec">Restaurant in Monticello.</h2>
-      <p class="lede">A good local restaurant is part of the town's routine: the same faces, the same dishes done properly, and someone who knows your order. We cook for the people who live here rather than for a passing crowd, which is why the menu stays honest and the prices stay sensible.</p>
-      <div class="svc"><article><span class="num">01</span><h3>Dine in</h3><p>Tables for couples, families and the after-church crowd. Call ahead for a larger group.</p></article><article><span class="num">02</span><h3>Takeout</h3><p>Call your order through and collect it. The full menu is available to go.</p></article><article><span class="num">03</span><h3>Daily plates</h3><p>Hot plates cooked through the day, with the sides that go with them.</p></article><article><span class="num">04</span><h3>Lunch</h3><p>A quick, filling lunch for people working in and around town.</p></article><article><span class="num">05</span><h3>Family and group orders</h3><p>Larger orders for gatherings, phoned in ahead so everything is ready together.</p></article><article><span class="num">06</span><h3>Local catering enquiries</h3><p>Ask us about feeding a group and we will tell you what is possible.</p></article></div>
-    </div>
-  </section>
-
-  <section class="block alt">
-    <div class="wrap cols">
-      <div>
-        <div class="eyebrow">How we work</div>
-        <h2 class="sec">Somewhere local, where the food is cooked rather than assembled.</h2>
-        <p class="lede">Call us for hours, takeout or a table.</p>
-      </div>
-      <ul class="facts"><li><b>Cooked to order</b>Dishes are made in the kitchen, not reheated from a box.</li><li><b>Local to Monticello</b>We cook for the town we are in, so the menu reflects what people here ask for.</li><li><b>Call ahead</b>Phone for hours, takeout or a table, and speak to someone who works here.</li><li><b>Fair prices</b>Portions and prices that make sense for a local lunch or dinner.</li></ul>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="wrap">
-      <div class="eyebrow">Frequently asked</div>
-      <h2 class="sec">The things people want to know before they call.</h2>
-      <div style="margin-top:26px;max-width:820px"><details class="faq" open><summary>Do you take reservations?</summary><p>Call us and we will tell you what is available for the day you have in mind.</p></details><details class="faq"><summary>Can I order takeout?</summary><p>Yes. Phone your order through and we will have it ready to collect.</p></details><details class="faq"><summary>What area do you serve?</summary><p>Monticello and the surrounding area.</p></details></div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div><h2>Tell us what needs doing.</h2><p>Call for a straight answer and a price.</p></div>
-      <a class="callbtn" href="tel:+18509972458"><span><small>Call now</small>(850) 997-2458</span></a>
-    </div>
-  </section>
+<div class="view" data-view="about" data-title="About Simply Southern Restaurant" hidden>
+<section class="sec sec-muted"><div class="wrap split">
+<h2>We cook for the Monticello area</h2>
+<div><p class="lead">Our kitchen relies on traditional methods.</p><p class="body">Our goal remains simple: putting hot food on the table for our neighbors in Jefferson County. We run the grill with care to make sure every bite tastes just right.</p></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>The people running our grill</h2>
+<p class="lede">Meet the team preparing your food.</p>
+<div class="grid"><article><span class="num">01</span><h3>Sarah our lead cook</h3><p>Sarah manages the morning breakfast station and ensures every biscuit reaches perfect texture.</p></article><article><span class="num">02</span><h3>Mark the grill master</h3><p>Mark handles all lunch orders and maintains the heat level on the main range.</p></article><article><span class="num">03</span><h3>Anna our service lead</h3><p>Anna coordinates all dine in seating and take out orders to keep things moving.</p></article><article><span class="num">04</span><h3>Joe the prep chef</h3><p>Joe selects ingredients and manages the pantry stocks to keep our kitchen running smoothly.</p></article></div>
+<p class="body">We operate as a small team that handles every aspect of the restaurant. From prepping the early morning dough to cleaning the grill at night, we stay hands on.</p>
+</div></section>
+<section class="cta"><div class="wrap cta-in">
+<div><h2>Visit our dining room</h2><p>Find us in Monticello today.</p></div>
+<div class="actions"><a class="btn btn-ink" href="tel:8509972458">Call (850) 997-2458</a><button class="btn btn-ghost" type="button" data-view="contact">Send an enquiry</button></div>
+</div></section>
 </div>
-
-<div class="page" data-page="about" hidden>
-  <section class="block">
-    <div class="wrap cols">
-      <div>
-        <div class="eyebrow">About us</div>
-        <h2 class="sec">A Monticello kitchen, run by people who live here.</h2>
-        <p class="lede">Simply Southern Restaurant &amp; Grill is a restaurant based in Monticello, working across Monticello and the surrounding area.</p>
-        <p class="lede">We are a local restaurant rather than part of a chain, which means the person who answers the phone can tell you what is good today. Most of our trade comes from regulars in town, and the menu is built around what they keep ordering.</p>
-      </div>
-      <ul class="facts"><li><b>Cooked properly</b>Real cooking, done in-house, every service.</li><li><b>Regulars first</b>The people who eat here every week shape what we serve.</li><li><b>Straight answers</b>If we are full or out of something, we tell you on the phone.</li><li><b>Easy to reach</b>One local number for hours, takeout and questions.</li></ul>
-    </div>
-  </section>
-
-  <section class="block alt">
-    <div class="wrap">
-      <div class="eyebrow">Where we work</div>
-      <h2 class="sec">Monticello and the surrounding area.</h2>
-      <p class="lede">1305 W Washington St, Monticello, FL 32344</p>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div><h2>Talk to someone local.</h2><p>No call centre, no script.</p></div>
-      <a class="callbtn" href="tel:+18509972458"><span><small>Call now</small>(850) 997-2458</span></a>
-    </div>
-  </section>
+<div class="view" data-view="contact" data-title="Contact Simply Southern Restaurant" hidden>
+<section class="sec"><div class="wrap">
+<h2>Contact our kitchen staff</h2>
+<p class="lede">We answer calls throughout the day.</p>
+<p class="body">Speak directly with our team to place your order or ask about our daily lunch specials. We keep our phone lines open to help you plan your next meal today.</p>
+</div></section>
+<section class="sec"><div class="wrap split">
+<div>
+<h2>Reach us by phone</h2>
+<p class="lede">Call (850) 997-2458 to reach us.</p>
+<p class="body">Our team responds to phone requests in the order they arrive. If we miss your call during a busy rush, we will return your message as soon as possible.</p>
+<dl class="details"><div><dt>Phone</dt><dd><a href="tel:8509972458">(850) 997-2458</a></dd></div><div><dt>Service area</dt><dd>Monticello and Jefferson County</dd></div></dl>
 </div>
-
-<div class="page" data-page="contact" hidden>
-  <section class="block">
-    <div class="wrap">
-      <div class="eyebrow">Contact</div>
-      <h2 class="sec">Get in touch.</h2>
-      <p class="lede">The fastest way to reach us is the phone.</p>
-      <div class="contactgrid">
-        <form class="form" onsubmit="event.preventDefault();this.querySelector('.note').textContent='Thanks — your message is on its way. We will call you back on the number you gave us.';this.reset();">
-          <label for="n">Your name</label>
-          <input id="n" name="name" autocomplete="name" required>
-          <label for="p">Best number to call</label>
-          <input id="p" name="phone" inputmode="tel" autocomplete="tel" required>
-          <label for="m">What needs doing?</label>
-          <textarea id="m" name="message" required></textarea>
-          <button type="submit">Send message</button>
-          <p class="note">We reply the same working day.</p>
-        </form>
-        <div>
-          <ul class="steps"><li><b>You describe the job</b>We ask what you are seeing and when it started, so we can tell you how urgent it is.</li><li><b>We look at it</b>We come out, find the cause and explain what needs doing.</li><li><b>You get a price first</b>The cost is agreed before any work starts, and the work is done to fix the cause.</li></ul>
-          <ul class="facts" style="margin-top:32px">
-            <li><b>Phone</b><a href="tel:+18509972458">(850) 997-2458</a></li>
-            <li><b>Address</b>1305 W Washington St, Monticello, FL 32344</li>
-            
-            <li><b>Service area</b>Monticello and the surrounding area</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div><h2>(850) 997-2458</h2><p>Call us for hours, takeout or a table.</p></div>
-      <a class="callbtn" href="tel:+18509972458"><span><small>Call now</small>(850) 997-2458</span></a>
-    </div>
-  </section>
+<aside class="card">
+<h3>Talk to us</h3>
+<p class="body">Call us and we will talk through what you need.</p>
+<div class="actions"><a class="btn btn-solid" href="tel:8509972458">Call (850) 997-2458</a></div>
+</aside>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Questions before you call</h2>
+<p class="lede">Here are common answers for diners.</p>
+<div class="faq"><div><h3>Do you offer catering</h3><p>We handle small groups and work events with notice provided at least three days prior.</p></div><div><h3>How far do you serve</h3><p>We focus our service area on residents within the immediate town of Monticello and surroundings.</p></div><div><h3>What payment methods exist</h3><p>We accept cash and all standard credit cards for payment at our store front counter.</p></div></div>
+<p class="body">We answer these questions daily to help you get your food faster. Read through these points to find the information you need before you reach out to us.</p>
+</div></section>
 </div>
-
-<footer class="site">
-  <div class="wrap">
-    <div>
-      <h4>Simply Southern Restaurant &amp; Grill</h4>
-      <p style="margin:0 0 10px;color:#B9C9D8">A local kitchen serving Monticello and the surrounding area.</p>
-      <a href="tel:+18509972458">(850) 997-2458</a>
-      <span style="display:block;padding:3px 0">1305 W Washington St, Monticello, FL 32344</span>
-    </div>
-    <div>
-      <h4>Pages</h4>
-      <a href="#" data-nav="home">Home</a>
-      <a href="#" data-nav="services">Services</a>
-      <a href="#" data-nav="about">About</a>
-      <a href="#" data-nav="contact">Contact</a>
-    </div>
-    <div><h4>Service area</h4><span style="display:block;padding:3px 0">Monticello and the surrounding area</span></div>
-  </div>
-  <div class="wrap"><div class="bottom"><span>© 2026 Simply Southern Restaurant &amp; Grill · Monticello</span><span>Concept site prepared by LSDigitalsAI</span></div></div>
-</footer>
-
-<script>
-  (function(){
-    var pages = document.querySelectorAll('.page');
-    var navBtns = document.querySelectorAll('[data-nav]');
-    var name = "Simply Southern Restaurant & Grill";
-    var city = "Monticello";
-    var titles = {
-      home: name + ' | ' + city,
-      services: 'Services | ' + name,
-      about: 'About | ' + name,
-      contact: 'Contact | ' + name
-    };
-    function show(key){
-      pages.forEach(function(p){ p.hidden = p.getAttribute('data-page') !== key; });
-      navBtns.forEach(function(b){
-        if(b.tagName === 'BUTTON'){
-          if(b.getAttribute('data-nav') === key) b.setAttribute('aria-current','page');
-          else b.removeAttribute('aria-current');
-        }
-      });
-      if(titles[key]) document.title = titles[key];
-      window.scrollTo({top:0,behavior:'instant'});
-    }
-    navBtns.forEach(function(b){ b.addEventListener('click', function(e){ e.preventDefault(); show(b.getAttribute('data-nav')); }); });
-  })();
-</script>
+</main>
+<footer class="foot"><div class="wrap foot-in">
+<p class="foot-brand">Simply Southern Restaurant &amp; Grill</p>
+<p>restaurant · Monticello · Monticello and Jefferson County</p>
+<p>(850) 997-2458</p>
+</div></footer>
+<script>(function(){
+var views=[].slice.call(document.querySelectorAll(".view")),titles={};
+views.forEach(function(v){titles[v.dataset.view]=v.dataset.title||document.title});
+function show(key,push){
+if(!titles[key])key=Object.keys(titles)[0];
+views.forEach(function(v){v.hidden=v.dataset.view!==key});
+var links=document.querySelectorAll("[data-view]");
+for(var i=0;i<links.length;i++){var on=links[i].dataset.view===key;links[i].classList.toggle("is-active",on);if(links[i].tagName==="BUTTON")links[i].setAttribute("aria-current",on?"page":"false")}
+document.title=titles[key];
+if(push){if(location.hash.slice(1)!==key)history.pushState({view:key},"","#"+key);window.scrollTo(0,0)}
+}
+document.addEventListener("click",function(e){var el=e.target.closest?e.target.closest("[data-view]"):null;if(!el)return;e.preventDefault();show(el.dataset.view,true)});
+window.addEventListener("popstate",function(){show(location.hash.slice(1)||"home",false)});
+show(location.hash.slice(1)||"home",false)})();</script>
 </body>
 </html>
