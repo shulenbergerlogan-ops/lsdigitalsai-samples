@@ -353,6 +353,38 @@ section{position:relative}
 .noles .btn-ghost{border-color:rgba(240,223,198,.45);color:#f7e9d3}
 .noles .btn-ghost:hover{background:rgba(240,223,198,.14);border-color:#f7e9d3}
 
+
+/* ============ BEAD PLAYGROUND ============ */
+.bead{position:relative;background:#0a0908;border-top:1px solid #1c1a17;border-bottom:1px solid #1c1a17;
+  overflow:hidden;isolation:isolate}
+.bead-inner{position:relative;height:min(80vh,700px);margin:0 var(--pad) clamp(40px,6vw,70px);
+  border:1px solid #262320;background:
+    radial-gradient(120% 90% at 20% 10%,#141210,#0a0908 70%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.014) 0 1px,transparent 1px 64px);
+  cursor:crosshair;border-radius:2px;overflow:hidden}
+#beadCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.bead-ui{position:relative;z-index:2;padding:clamp(46px,7vw,90px) var(--pad) clamp(16px,2vw,24px);
+  display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;pointer-events:none}
+.bead-ui h2{font-family:var(--display);font-size:clamp(30px,4.6vw,64px);text-transform:uppercase;line-height:.9;
+  margin-top:14px}
+.bead-ui h2 em{font-style:normal;color:var(--ember)}
+.bead-side{display:flex;flex-direction:column;align-items:flex-end;gap:14px;text-align:right;pointer-events:auto}
+.bead-side p{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:#8d8579;line-height:1.9;max-width:34ch}
+.bead-reset{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#cbc3b6;
+  border:1px solid #3a352f;border-radius:100px;padding:9px 16px;transition:.3s;background:rgba(10,9,8,.6)}
+.bead-reset:hover{border-color:var(--ember);color:#fff;background:rgba(255,74,15,.12)}
+.bead-hint{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:1;pointer-events:none;
+  font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#6d665c;
+  text-align:center;transition:opacity .6s;animation:pulseHint 3.4s ease-in-out infinite}
+.bead-hint.gone{opacity:0}
+@keyframes pulseHint{0%,100%{opacity:.5}50%{opacity:1}}
+@media (max-width:700px){
+  .bead-inner{height:58vh;margin-left:14px;margin-right:14px}
+  .bead-ui{flex-direction:column;align-items:flex-start;gap:14px}
+  .bead-side{align-items:flex-start;text-align:left}
+}
+
 /* ============ CONTACT ============ */
 .contact{background:var(--ink);border-top:1px solid #1c1a17;position:relative;overflow:hidden}
 .contact::after{content:"";position:absolute;left:50%;bottom:-40%;width:120vw;height:80vh;transform:translateX(-50%);
@@ -645,6 +677,25 @@ footer{border-top:1px solid #221f1c;padding:clamp(30px,4vw,50px) var(--pad);back
     <figure class="fig f5" data-full="img/rail.jpg"><img src="img/rail.jpg" alt="Custom cable handrail detail on a Florida porch" loading="lazy"><figcaption><b>Cable rail</b><i>Fit on site</i></figcaption></figure>
   </div>
   <p class="work-note">Detail photography is representative of the craft, not a record of specific completed jobs.</p>
+</section>
+
+
+<!-- ================= BEAD PLAYGROUND ================= -->
+<section class="bead" id="bead">
+  <div class="bead-ui">
+    <div>
+      <div class="eyebrow">Interlude — go ahead, touch it</div>
+      <h2>Drag to run <em>a bead</em></h2>
+    </div>
+    <div class="bead-side">
+      <p>Press and drag anywhere on the plate. The puddle starts white hot and cools to steel. This is roughly what the first second of a weld looks like.</p>
+      <button class="bead-reset" id="beadReset">Reset the plate</button>
+    </div>
+  </div>
+  <div class="bead-inner" id="beadInner">
+    <canvas id="beadCanvas"></canvas>
+    <div class="bead-hint" id="beadHint">Drag here to strike an arc</div>
+  </div>
 </section>
 
 <!-- ================= PROCESS ================= -->
@@ -1243,6 +1294,109 @@ footer{border-top:1px solid #221f1c;padding:clamp(30px,4vw,50px) var(--pad);back
       requestAnimationFrame(draw);
     }
     requestAnimationFrame(draw);
+  }
+
+
+  /* ---------- interactive weld bead ---------- */
+  var beadC = document.getElementById('beadCanvas');
+  if(beadC){
+    var bx = beadC.getContext('2d');
+    var BW=0, BH=0, BDPR = Math.min(2, window.devicePixelRatio || 1);
+    var pts = [], drawing = false, lastPt = null, hinted = false;
+    var hint = document.getElementById('beadHint');
+
+    function bsize(){
+      var r = beadC.parentElement.getBoundingClientRect();
+      BW = r.width; BH = r.height;
+      beadC.width = Math.floor(BW * BDPR); beadC.height = Math.floor(BH * BDPR);
+      bx.setTransform(BDPR,0,0,BDPR,0,0);
+    }
+    bsize();
+    window.addEventListener('resize', function(){ bsize(); });
+
+    function heatColor(a){
+      var stops = [
+        [0.00, 255, 253, 242],
+        [0.10, 255, 236, 176],
+        [0.26, 255, 194, 74],
+        [0.44, 255, 122, 24],
+        [0.62, 184, 70, 26],
+        [0.80, 96, 78, 68],
+        [1.00, 52, 48, 44]
+      ];
+      for(var i=1;i<stops.length;i++){
+        if(a <= stops[i][0]){
+          var p0 = stops[i-1], p1 = stops[i];
+          var f = (a - p0[0]) / (p1[0] - p0[0] || 1);
+          return 'rgb(' + Math.round(p0[1]+(p1[1]-p0[1])*f) + ',' +
+                          Math.round(p0[2]+(p1[2]-p0[2])*f) + ',' +
+                          Math.round(p0[3]+(p1[3]-p0[3])*f) + ')';
+        }
+      }
+      return 'rgb(52,48,44)';
+    }
+
+    function local(e){
+      var r = beadC.getBoundingClientRect();
+      return {x: e.clientX - r.left, y: e.clientY - r.top};
+    }
+    function add(x, y){
+      pts.push({x:x, y:y, t: performance.now(), r: 6.4 + Math.random()*2.2, s: Math.random()});
+      if(pts.length > 1100) pts.splice(0, pts.length - 1100);
+    }
+    function firstTouch(){
+      if(!hinted && hint){ hinted = true; hint.classList.add('gone'); }
+    }
+
+    beadC.addEventListener('pointerdown', function(e){
+      drawing = true; firstTouch();
+      try{ beadC.setPointerCapture(e.pointerId); }catch(err){}
+      lastPt = local(e); add(lastPt.x, lastPt.y);
+    });
+    beadC.addEventListener('pointermove', function(e){
+      if(!drawing) return;
+      var p = local(e);
+      if(lastPt){
+        var dx = p.x - lastPt.x, dy = p.y - lastPt.y;
+        var d = Math.sqrt(dx*dx + dy*dy);
+        var steps = Math.min(28, Math.max(1, Math.round(d / 4)));
+        for(var i=1;i<=steps;i++){ add(lastPt.x + dx*i/steps, lastPt.y + dy*i/steps); }
+      }
+      lastPt = p;
+    });
+    function endDraw(){ drawing = false; lastPt = null; }
+    beadC.addEventListener('pointerup', endDraw);
+    beadC.addEventListener('pointercancel', endDraw);
+    beadC.addEventListener('pointerleave', function(){ if(drawing) endDraw(); });
+
+    var resetBtn = document.getElementById('beadReset');
+    if(resetBtn) resetBtn.addEventListener('click', function(){
+      pts = [];
+      if(hint){ hint.classList.remove('gone'); hinted = false; }
+    });
+
+    var coolLife = 2800;
+    function beadLoop(){
+      bx.clearRect(0,0,BW,BH);
+      var now = performance.now();
+      for(var i=0;i<pts.length;i++){
+        var p = pts[i];
+        var age = Math.min(1, (now - p.t) / coolLife);
+        var col = heatColor(age);
+        var rad = p.r * (0.82 + p.s * 0.35);
+        if(age < 0.30){
+          bx.globalAlpha = (1 - age/0.30) * 0.20;
+          bx.fillStyle = '#ff8a1f';
+          bx.beginPath(); bx.arc(p.x, p.y, rad * 2.6, 0, 6.2832); bx.fill();
+        }
+        bx.globalAlpha = age > 0.9 ? 0.55 : 0.92;
+        bx.fillStyle = col;
+        bx.beginPath(); bx.arc(p.x, p.y, rad, 0, 6.2832); bx.fill();
+      }
+      bx.globalAlpha = 1;
+      requestAnimationFrame(beadLoop);
+    }
+    requestAnimationFrame(beadLoop);
   }
 
   /* initial frame after fonts settle */
